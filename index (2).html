@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بوابة المحاضرات - جامعة الصفوة | قسم هندسة تقنيات الأمن السيبراني</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #7a1226;
+      --primary-dark: #580b1a;
+      --gold: #c99a3e;
+      --bg: #f6f4f0;
+      --card: #ffffff;
+      --text: #1f2430;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --theory-bg: #e0f2fe;
+      --theory-text: #0369a1;
+      --lab-bg: #fce7f3;
+      --lab-text: #be185d;
+      --off-bg: #f1f5f9;
+      --off-text: #475569;
+    }
+    * { box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    .hidden { display: none !important; }
+    
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 16px 20px;
+      border-bottom: 4px solid var(--gold);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .uni-brand h1 { margin: 0; font-size: 1.25rem; font-weight: 800; }
+    .uni-brand p { margin: 2px 0 0; font-size: 0.85rem; color: #f8e5b9; }
+    .user-bar { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; }
+    
+    /* Buttons & Inputs */
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-gold { background: var(--gold); color: #1f1603; }
+    .btn-gold:hover { filter: brightness(0.95); }
+    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
+    .btn-danger { background: #dc2626; color: #fff; }
+    .btn-sm { padding: 6px 11px; font-size: 0.8rem; }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: #fff;
+      margin-top: 4px;
+    }
+    label { font-size: 0.85rem; font-weight: 700; color: #334155; display: block; margin-top: 10px; }
+
+    /* Container & Cards */
+    .container { max-width: 1050px; margin: 20px auto; padding: 0 16px 50px; }
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    /* Login Box */
+    .login-wrap { max-width: 430px; margin: 40px auto; }
+    .login-header { text-align: center; margin-bottom: 18px; }
+    .badge-gold {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Schedule Table */
+    .schedule-banner {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 16px;
+      border-radius: 14px;
+      text-align: center;
+      border-bottom: 3px solid var(--gold);
+      margin-bottom: 16px;
+    }
+    .schedule-banner h2 { margin: 0; font-size: 1.2rem; }
+    .schedule-banner p { margin: 4px 0 0; color: #fde68a; font-weight: 700; }
+    .table-responsive { overflow-x: auto; }
+    table.schedule-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 6px;
+      min-width: 650px;
+    }
+    table.schedule-table th {
+      background: var(--primary);
+      color: #fff;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+    table.schedule-table td.day-col {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      text-align: center;
+      border-radius: 10px;
+      padding: 12px;
+      width: 110px;
+    }
+    .slot {
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+      font-weight: 700;
+    }
+    .slot small { display: block; font-weight: 600; margin-top: 3px; opacity: 0.9; }
+    .slot-theory { background: var(--theory-bg); color: var(--theory-text); border: 1px solid #bae6fd; }
+    .slot-lab { background: var(--lab-bg); color: var(--lab-text); border: 1px solid #fbcfe8; }
+    .slot-off { background: var(--off-bg); color: var(--off-text); border: 1px solid #e2e8f0; }
+
+    .schedule-note {
+      margin-top: 14px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      padding: 12px 16px;
+      border-radius: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .legend { display: flex; gap: 10px; flex-wrap: wrap; }
+    .legend span { padding: 3px 10px; border-radius: 8px; font-size: 0.8rem; }
+
+    /* Grid for lectures */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .lecture-item {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      background: #fafafa;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .tag {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: #e2e8f0;
+      color: #1e293b;
+      margin-left: 4px;
+    }
+    .alert {
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-top: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .alert-ok { background: #dcfce7; color: #166534; }
+    .alert-err { background: #fee2e2; color: #991b1b; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="uni-brand">
+    <h1>جامعة الصفوة | Al Safwa University</h1>
+    <p>الكلية التقنية الهندسية — قسم هندسة تقنيات الأمن السيبراني</p>
+  </div>
+  <div id="headerUserBar" class="user-bar hidden">
+    <span id="welcomeUser"></span>
+    <button class="btn btn-gold btn-sm" onclick="logout()">تسجيل خروج</button>
+  </div>
+</header>
+
+<div class="container">
+  <!-- LOGIN VIEW -->
+  <div id="loginSection" class="login-wrap">
+    <div class="card">
+      <div class="login-header">
+        <span class="badge-gold">بوابة المحاضرات والجدول الدراسي</span>
+        <h2 style="margin:10px 0 4px;">تسجيل الدخول</h2>
+        <p style="margin:0; color:var(--muted); font-size:0.88rem;">أدخل اسم المستخدم وكلمة المرور المخصصة لك</p>
+      </div>
+      <label>اسم المستخدم (Username)</label>
+      <input type="text" id="loginUser" placeholder="مثال: humam" />
+      <label>كلمة المرور (Password)</label>
+      <input type="password" id="loginPass" placeholder="••••••••" />
+      <button class="btn btn-primary" style="width:100%; justify-content:center; margin-top:16px;" onclick="handleLogin()">دخول إلى المنصة</button>
+      <div id="loginMsg"></div>
+      <div style="margin-top:14px; padding-top:12px; border-top:1px dashed var(--border); font-size:0.82rem; color:var(--muted); text-align:center;">
+        دخول تجريبي سريع:
+        <button class="btn btn-outline btn-sm" onclick="fillDemo('humam','enas@1122')">حساب المدير (humam)</button>
+        <button class="btn btn-outline btn-sm" onclick="fillDemo('ali_cyber','SEC@2026')">حساب طالب</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APP VIEW -->
+  <div id="appSection" class="hidden">
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="scheduleTab" onclick="switchTab('scheduleTab', this)">📅 الجدول الدراسي</button>
+      <button class="tab-btn" data-tab="lecturesTab" onclick="switchTab('lecturesTab', this)">📚 المحاضرات والملفات</button>
+      <button class="tab-btn" data-tab="profileTab" onclick="switchTab('profileTab', this)">👤 الملف الشخصي</button>
+      <button id="adminTabBtn" class="tab-btn hidden" data-tab="adminTab" onclick="switchTab('adminTab', this)">⚙️ إدارة الطلاب (المدير)</button>
+    </div>
+
+    <!-- TAB 1: SCHEDULE -->
+    <div id="scheduleTab" class="card">
+      <div class="schedule-banner">
+        <h2>الجدول الدراسي الأسبوعي</h2>
+        <p>المرحلة الأولى — الدراسة المسائية | قسم هندسة تقنيات الأمن السيبراني</p>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; justify-content:space-between; align-items:center;">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" onclick="copyScheduleText()">📋 نسخ الجدول كتابةً</button>
+          <button class="btn btn-outline btn-sm" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
+        </div>
+        <span id="copyStatus" style="font-size:0.85rem; color:#166534; font-weight:700;"></span>
+      </div>
+
+      <div class="table-responsive">
+        <table class="schedule-table" id="scheduleTable">
+          <thead>
+            <tr>
+              <th>اليوم</th>
+              <th>13:30 - 15:00</th>
+              <th>15:30 - 16:30</th>
+              <th>17:30 - 19:30</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="day-col">السبت</td>
+              <td><div class="slot slot-theory">أسس الهندسة الكهربائية<small>نظري</small></div></td>
+              <td><div class="slot slot-theory">أساسيات البرمجة<small>نظري</small></div></td>
+              <td><div class="slot slot-off">فراغ</div></td>
+            </tr>
+            <tr>
+              <td class="day-col">الأحد</td>
+              <td><div class="slot slot-off">OFF</div></td>
+              <td><div class="slot slot-off">OFF</div></td>
+              <td><div class="slot slot-off">OFF</div></td>
+            </tr>
+            <tr>
+              <td class="day-col">الاثنين</td>
+              <td><div class="slot slot-theory">الديمقراطية وحقوق الإنسان<small>نظري</small></div></td>
+              <td><div class="slot slot-lab">أسس الهندسة الكهربائية<small>عملي</small></div></td>
+              <td><div class="slot slot-off">فراغ</div></td>
+            </tr>
+            <tr>
+              <td class="day-col">الثلاثاء</td>
+              <td><div class="slot slot-lab">الرسم الهندسي<small>عملي</small></div></td>
+              <td><div class="slot slot-theory">مقدمة في نظم المعلومات<small>نظري</small></div></td>
+              <td><div class="slot slot-lab">نظم المعلومات<small>عملي</small></div></td>
+            </tr>
+            <tr>
+              <td class="day-col">الأربعاء</td>
+              <td><div class="slot slot-lab">أساسيات البرمجة<small>عملي</small></div></td>
+              <td><div class="slot slot-theory">الرياضيات 1<small>نظري</small></div></td>
+              <td><div class="slot slot-off">فراغ</div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="schedule-note">
+        <div>ℹ️ ملاحظة: جميع قاعات النظري في البناية القديمة – الطابق الثالث.</div>
+        <div class="legend">
+          <span class="slot-theory">نظري</span>
+          <span class="slot-lab">عملي</span>
+          <span class="slot-off">فراغ / OFF</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: LECTURES & UPLOAD -->
+    <div id="lecturesTab" class="hidden">
+      <div id="uploadBox" class="card hidden">
+        <h3 style="margin-top:0;">⬆️ رفع محاضرة أو صورة جديدة</h3>
+        <div class="grid-2">
+          <div>
+            <label>عنوان المحاضرة / الملف</label>
+            <input type="text" id="lecTitle" placeholder="مثال: محاضرة 1 - أسس الكهرباء" />
+          </div>
+          <div>
+            <label>المادة الدراسية</label>
+            <select id="lecSubject">
+              <option>أسس الهندسة الكهربائية</option>
+              <option>أساسيات البرمجة</option>
+              <option>الديمقراطية وحقوق الإنسان</option>
+              <option>الرسم الهندسي</option>
+              <option>مقدمة في نظم المعلومات</option>
+              <option>الرياضيات 1</option>
+            </select>
+          </div>
+          <div>
+            <label>المرحلة</label>
+            <select id="lecStage">
+              <option>المرحلة الأولى</option>
+              <option>المرحلة الثانية</option>
+              <option>المرحلة الثالثة</option>
+              <option>المرحلة الرابعة</option>
+            </select>
+          </div>
+          <div>
+            <label>نوع الدراسة</label>
+            <select id="lecShift">
+              <option>مسائي</option>
+              <option>صباحي</option>
+            </select>
+          </div>
+        </div>
+        <label>اختر ملف (PDF, Excel, Word, صورة) أو التقط صورة مباشرة بالكاميرا</label>
+        <input type="file" id="lecFile" accept=".pdf,.doc,.docx,.xls,.xlsx,image/*" capture="environment" />
+        <button class="btn btn-primary" style="margin-top:14px;" onclick="uploadLecture()">نشر المحاضرة للطلاب</button>
+        <div id="uploadMsg"></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+          <h3 style="margin:0;">📂 أرشيف المحاضرات المرفوعة</h3>
+          <input type="text" id="searchLec" style="max-width:260px; margin:0;" placeholder="ابحث باسم المادة أو المحاضرة..." oninput="renderLectures()" />
+        </div>
+        <div id="lecturesList" class="grid-2"></div>
+      </div>
+    </div>
+
+    <!-- TAB 3: PROFILE -->
+    <div id="profileTab" class="card hidden">
+      <h3 style="margin-top:0;">👤 تعديل الملف الشخصي للطالب</h3>
+      <div class="grid-2">
+        <div>
+          <label>الاسم الكامل</label>
+          <input type="text" id="profName" />
+        </div>
+        <div>
+          <label>رقم الهاتف</label>
+          <input type="text" id="profPhone" placeholder="077xxxxxxxx" />
+        </div>
+        <div>
+          <label>البريد الإلكتروني</label>
+          <input type="email" id="profEmail" placeholder="student@alsafwa.edu.iq" />
+        </div>
+        <div>
+          <label>الجامعة</label>
+          <input type="text" id="profUni" />
+        </div>
+        <div>
+          <label>القسم</label>
+          <input type="text" id="profDept" />
+        </div>
+        <div>
+          <label>المرحلة الدراسية</label>
+          <select id="profStage">
+            <option>المرحلة الأولى</option>
+            <option>المرحلة الثانية</option>
+            <option>المرحلة الثالثة</option>
+            <option>المرحلة الرابعة</option>
+          </select>
+        </div>
+        <div>
+          <label>الدراسة</label>
+          <select id="profShift">
+            <option>مسائي</option>
+            <option>صباحي</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn btn-primary" style="margin-top:16px;" onclick="saveProfile()">💾 حفظ التعديلات</button>
+      <div id="profMsg"></div>
+    </div>
+
+    <!-- TAB 4: ADMIN PANEL -->
+    <div id="adminTab" class="card hidden">
+      <h3 style="margin-top:0;">⚙️ لوحة المدير — إنشاء حساب طالب وتوليد باسوورد</h3>
+      <p style="color:var(--muted); font-size:0.88rem; margin-top:0;">اكتب اليوزر الذي يختاره الطالب، وسيقوم النظام بتوليد كلمة مرور عشوائية له تلقائياً.</p>
+      <div class="grid-2">
+        <div>
+          <label>اسم المستخدم المطلوب (Username)</label>
+          <input type="text" id="newStudentUser" placeholder="مثال: mustafa_sec" />
+        </div>
+        <div>
+          <label>اسم الطالب الكامل</label>
+          <input type="text" id="newStudentName" placeholder="مصطفى كريم" />
+        </div>
+        <div>
+          <label>المرحلة</label>
+          <select id="newStudentStage">
+            <option>المرحلة الأولى</option>
+            <option>المرحلة الثانية</option>
+            <option>المرحلة الثالثة</option>
+            <option>المرحلة الرابعة</option>
+          </select>
+        </div>
+        <div>
+          <label>الدراسة</label>
+          <select id="newStudentShift">
+            <option>مسائي</option>
+            <option>صباحي</option>
+          </select>
+        </div>
+      </div>
+      <label style="display:flex; align-items:center; gap:8px; margin-top:14px; cursor:pointer;">
+        <input type="checkbox" id="newStudentCanUpload" style="width:auto; margin:0;" />
+        السماح لهذا الطالب برفع المحاضرات والصور
+      </label>
+      <button class="btn btn-primary" style="margin-top:14px;" onclick="createStudent()">➕ إنشاء الحساب وتوليد الباسوورد</button>
+      <div id="adminCreateMsg"></div>
+
+      <hr style="margin:22px 0; border:none; border-top:1px solid var(--border);" />
+      <h4>قائمة الحسابات المسجلة وصلاحيات الرفع</h4>
+      <div class="table-responsive">
+        <table class="schedule-table" style="min-width:550px;">
+          <thead>
+            <tr>
+              <th>اليوزر</th>
+              <th>الباسوورد</th>
+              <th>الاسم</th>
+              <th>صلاحية الرفع</th>
+              <th>إجراء</th>
+            </tr>
+          </thead>
+          <tbody id="usersTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const STORAGE_KEY = 'alsafwa_cyber_portal_v1';
+
+  const defaultData = {
+    users: [
+      {
+        username: 'humam',
+        password: 'enas@1122',
+        role: 'admin',
+        canUpload: true,
+        name: 'همام علي (مدير النظام)',
+        phone: '',
+        email: '',
+        university: 'جامعة الصفوة',
+        department: 'هندسة تقنيات الأمن السيبراني',
+        stage: 'المرحلة الأولى',
+        shift: 'مسائي'
+      },
+      {
+        username: 'ali_cyber',
+        password: 'SEC@2026',
+        role: 'student',
+        canUpload: true,
+        name: 'علي حسن',
+        phone: '07700000000',
+        email: 'ali@alsafwa.edu.iq',
+        university: 'جامعة الصفوة',
+        department: 'هندسة تقنيات الأمن السيبراني',
+        stage: 'المرحلة الأولى',
+        shift: 'مسائي'
+      }
+    ],
+    lectures: [
+      {
+        id: 1,
+        title: 'المحاضرة الأولى - مفاهيم الدوائر الكهربائية',
+        subject: 'أسس الهندسة الكهربائية',
+        stage: 'المرحلة الأولى',
+        shift: 'مسائي',
+        uploader: 'همام علي',
+        date: '2026-12-06',
+        fileName: 'Electrical_Lec1.pdf',
+        fileData: ''
+      }
+    ]
+  };
+
+  let db = JSON.parse(localStorage.getItem(STORAGE_KEY)) || defaultData;
+  let currentUser = null;
+
+  function saveDB() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+  }
+
+  function fillDemo(u, p) {
+    document.getElementById('loginUser').value = u;
+    document.getElementById('loginPass').value = p;
+  }
+
+  function handleLogin() {
+    const u = document.getElementById('loginUser').value.trim();
+    const p = document.getElementById('loginPass').value.trim();
+    const found = db.users.find(x => x.username.toLowerCase() === u.toLowerCase() && x.password === p);
+    const msg = document.getElementById('loginMsg');
+    if (!found) {
+      msg.innerHTML = '<div class="alert alert-err">اسم المستخدم أو كلمة المرور غير صحيحة</div>';
+      return;
+    }
+    currentUser = found;
+    msg.innerHTML = '';
+    document.getElementById('loginSection').classList.add('hidden');
+    document.getElementById('appSection').classList.remove('hidden');
+    document.getElementById('headerUserBar').classList.remove('hidden');
+    document.getElementById('welcomeUser').textContent = 'مرحباً، ' + currentUser.name;
+
+    if (currentUser.role === 'admin') {
+      document.getElementById('adminTabBtn').classList.remove('hidden');
+      renderUsers();
+    } else {
+      document.getElementById('adminTabBtn').classList.add('hidden');
+    }
+
+    if (currentUser.canUpload || currentUser.role === 'admin') {
+      document.getElementById('uploadBox').classList.remove('hidden');
+    } else {
+      document.getElementById('uploadBox').classList.add('hidden');
+    }
+
+    loadProfileForm();
+    renderLectures();
+  }
+
+  function logout() {
+    currentUser = null;
+    document.getElementById('appSection').classList.add('hidden');
+    document.getElementById('headerUserBar').classList.add('hidden');
+    document.getElementById('loginSection').classList.remove('hidden');
+  }
+
+  function switchTab(tabId, btn) {
+    ['scheduleTab', 'lecturesTab', 'profileTab', 'adminTab'].forEach(id => {
+      document.getElementById(id).classList.add('hidden');
+    });
+    document.getElementById(tabId).classList.remove('hidden');
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  function copyScheduleText() {
+    const text = `الجدول الدراسي الأسبوعي - جامعة الصفوة
+الكلية التقنية الهندسية / قسم هندسة تقنيات الأمن السيبراني
+المرحلة الأولى - الدراسة المسائية:
+
+• السبت:
+  - 13:30 - 15:00: أسس الهندسة الكهربائية (نظري)
+  - 15:30 - 16:30: أساسيات البرمجة (نظري)
+  - 17:30 - 19:30: فراغ
+
+• الأحد: OFF
+
+• الاثنين:
+  - 13:30 - 15:00: الديمقراطية وحقوق الإنسان (نظري)
+  - 15:30 - 16:30: أسس الهندسة الكهربائية (عملي)
+  - 17:30 - 19:30: فراغ
+
+• الثلاثاء:
+  - 13:30 - 15:00: الرسم الهندسي (عملي)
+  - 15:30 - 16:30: مقدمة في نظم المعلومات (نظري)
+  - 17:30 - 19:30: نظم المعلومات (عملي)
+
+• الأربعاء:
+  - 13:30 - 15:00: أساسيات البرمجة (عملي)
+  - 15:30 - 16:30: الرياضيات 1 (نظري)
+  - 17:30 - 19:30: فراغ
+
+ملاحظة: جميع قاعات النظري في البناية القديمة – الطابق الثالث.`;
+
+    navigator.clipboard.writeText(text).then(() => {
+      const st = document.getElementById('copyStatus');
+      st.textContent = '✅ تم نسخ الجدول! يمكنك لصقه في التليجرام أو الواتساب.';
+      setTimeout(() => st.textContent = '', 4000);
+    });
+  }
+
+  function loadProfileForm() {
+    document.getElementById('profName').value = currentUser.name || '';
+    document.getElementById('profPhone').value = currentUser.phone || '';
+    document.getElementById('profEmail').value = currentUser.email || '';
+    document.getElementById('profUni').value = currentUser.university || 'جامعة الصفوة';
+    document.getElementById('profDept').value = currentUser.department || 'هندسة تقنيات الأمن السيبراني';
+    document.getElementById('profStage').value = currentUser.stage || 'المرحلة الأولى';
+    document.getElementById('profShift').value = currentUser.shift || 'مسائي';
+  }
+
+  function saveProfile() {
+    currentUser.name = document.getElementById('profName').value.trim();
+    currentUser.phone = document.getElementById('profPhone').value.trim();
+    currentUser.email = document.getElementById('profEmail').value.trim();
+    currentUser.university = document.getElementById('profUni').value.trim();
+    currentUser.department = document.getElementById('profDept').value.trim();
+    currentUser.stage = document.getElementById('profStage').value;
+    currentUser.shift = document.getElementById('profShift').value;
+
+    const idx = db.users.findIndex(x => x.username === currentUser.username);
+    if (idx > -1) db.users[idx] = currentUser;
+    saveDB();
+    document.getElementById('welcomeUser').textContent = 'مرحباً، ' + currentUser.name;
+    document.getElementById('profMsg').innerHTML = '<div class="alert alert-ok">✅ تم حفظ بيانات الملف الشخصي بنجاح</div>';
+  }
+
+  function uploadLecture() {
+    const title = document.getElementById('lecTitle').value.trim();
+    const subject = document.getElementById('lecSubject').value;
+    const stage = document.getElementById('lecStage').value;
+    const shift = document.getElementById('lecShift').value;
+    const fileInput = document.getElementById('lecFile');
+    const msg = document.getElementById('uploadMsg');
+
+    if (!title) {
+      msg.innerHTML = '<div class="alert alert-err">يرجى كتابة عنوان المحاضرة</div>';
+      return;
+    }
+
+    const file = fileInput.files[0];
+    const finishAdd = (fileName, fileData) => {
+      db.lectures.unshift({
+        id: Date.now(),
+        title,
+        subject,
+        stage,
+        shift,
+        uploader: currentUser.name,
+        date: new Date().toISOString().slice(0, 10),
+        fileName: fileName || 'مرفق نصي',
+        fileData: fileData || ''
+      });
+      saveDB();
+      document.getElementById('lecTitle').value = '';
+      fileInput.value = '';
+      msg.innerHTML = '<div class="alert alert-ok">✅ تم نشر المحاضرة بنجاح</div>';
+      renderLectures();
+    };
+
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = e => finishAdd(file.name, e.target.result);
+      reader.readAsDataURL(file);
+    } else {
+      finishAdd('بدون ملف مرفق', '');
+    }
+  }
+
+  function renderLectures() {
+    const q = (document.getElementById('searchLec').value || '').toLowerCase();
+    const list = document.getElementById('lecturesList');
+    const filtered = db.lectures.filter(l =>
+      l.title.toLowerCase().includes(q) || l.subject.toLowerCase().includes(q)
+    );
+
+    if (!filtered.length) {
+      list.innerHTML = '<p style="color:var(--muted);">لا توجد محاضرات مطابقة حالياً.</p>';
+      return;
+    }
+
+    list.innerHTML = filtered.map(l => `
+      <div class="lecture-item">
+        <div>
+          <span class="tag">${l.subject}</span>
+          <span class="tag">${l.stage} - ${l.shift}</span>
+          <h4 style="margin:8px 0 4px;">${l.title}</h4>
+          <small style="color:var(--muted);">رُفعت بواسطة: ${l.uploader} | ${l.date}</small>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <span style="font-size:0.8rem; color:#334155;">📎 ${l.fileName}</span>
+          ${l.fileData ? `<a class="btn btn-primary btn-sm" href="${l.fileData}" download="${l.fileName}">تحميل</a>` : ''}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function generatePassword() {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789@#';
+    let pass = 'SAF-';
+    for (let i = 0; i < 6; i++) pass += chars[Math.floor(Math.random() * chars.length)];
+    return pass;
+  }
+
+  function createStudent() {
+    const username = document.getElementById('newStudentUser').value.trim();
+    const name = document.getElementById('newStudentName').value.trim() || username;
+    const stage = document.getElementById('newStudentStage').value;
+    const shift = document.getElementById('newStudentShift').value;
+    const canUpload = document.getElementById('newStudentCanUpload').checked;
+    const msg = document.getElementById('adminCreateMsg');
+
+    if (!username) {
+      msg.innerHTML = '<div class="alert alert-err">يرجى إدخال اسم المستخدم (اليوزر)</div>';
+      return;
+    }
+    if (db.users.some(x => x.username.toLowerCase() === username.toLowerCase())) {
+      msg.innerHTML = '<div class="alert alert-err">هذا اليوزر مستخدم مسبقاً</div>';
+      return;
+    }
+
+    const password = generatePassword();
+    db.users.push({
+      username,
+      password,
+      role: 'student',
+      canUpload,
+      name,
+      phone: '',
+      email: '',
+      university: 'جامعة الصفوة',
+      department: 'هندسة تقنيات الأمن السيبراني',
+      stage,
+      shift
+    });
+    saveDB();
+    renderUsers();
+    document.getElementById('newStudentUser').value = '';
+    document.getElementById('newStudentName').value = '';
+    msg.innerHTML = `<div class="alert alert-ok">✅ تم إنشاء الحساب!<br>اليوزر: <b>${username}</b> | الباسوورد المولّد: <b>${password}</b></div>`;
+  }
+
+  function toggleUploadPerm(username) {
+    const u = db.users.find(x => x.username === username);
+    if (u && u.role !== 'admin') {
+      u.canUpload = !u.canUpload;
+      saveDB();
+      renderUsers();
+    }
+  }
+
+  function renderUsers() {
+    const tbody = document.getElementById('usersTableBody');
+    tbody.innerHTML = db.users.map(u => `
+      <tr>
+        <td style="padding:8px; background:#f8fafc; border-radius:8px; font-weight:700;">${u.username}</td>
+        <td style="padding:8px; background:#f8fafc; border-radius:8px; font-family:monospace;">${u.password}</td>
+        <td style="padding:8px; background:#f8fafc; border-radius:8px;">${u.name}</td>
+        <td style="padding:8px; background:#f8fafc; border-radius:8px;">${u.canUpload ? '✅ مسموح' : '❌ مشاهدة فقط'}</td>
+        <td style="padding:8px; background:#f8fafc; border-radius:8px;">
+          ${u.role === 'admin' ? 'مدير' : `<button class="btn btn-outline btn-sm" onclick="toggleUploadPerm('${u.username}')">تغيير الصلاحية</button>`}
+        </td>
+      </tr>
+    `).join('');
+  }
+</script>
+</body>
+</html>
